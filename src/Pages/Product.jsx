@@ -1,0 +1,27 @@
+import React, { useContext } from 'react'
+import { ShopContext } from '../Context/ShopContext'
+import { useParams } from 'react-router-dom';
+import Breadcrums from '../Components/Breadcrums/Breadcrums';
+import ProductDisplay from '../Components/ProductDisplay/ProductDisplay';
+import DescriptionBox from '../Components/DescriptionBox/DescriptionBox';
+import RelatedProducts from '../Components/RelatedProducts/RelatedProducts';
+
+const Product = () => {
+  {/* بيجيب كل المنتجات من الـ context*/}
+  const {all_product} = useContext(ShopContext);
+  {/* URLياخد رقم المنتج من اللينك*/}
+  const {productId} =useParams();
+  {/*بعدين يدور في المنتجات على المنتج اللي رقمه يساوي الرقم اللي في اللينك ويجيبه*/}
+  const product =all_product.find((e)=> e.id === Number(productId) )
+  return (
+    <div>
+       <Breadcrums  product={product}/>
+       <ProductDisplay  product={product} />
+       <DescriptionBox/>
+      <RelatedProducts  />
+
+    </div>
+  )
+}
+
+export default Product
